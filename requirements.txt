@@ -1,0 +1,22 @@
+# Ядро
+faster-whisper>=0.10.0
+openai>=1.0.0
+ollama>=0.1.0
+
+# Аудио
+sounddevice>=0.4.6
+soundfile>=0.12.1
+pyttsx3>=2.90
+SpeechRecognition>=3.10.0
+
+# Утилиты
+fuzzywuzzy[speedup]>=0.18.0
+python-Levenshtein>=0.21.0
+numpy>=1.24.0
+python-dotenv>=1.0.0
+aiofiles>=23.0.0
+httpx>=0.25.0
+
+# Windows специфично
+pywin32>=306; platform_system=="Windows"
+psutil>=5.9.0

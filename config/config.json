@@ -1,0 +1,28 @@
+{
+  "assistant": {
+    "name": "Ассистент",
+    "wake_word": "ассистент",
+    "language": "ru",
+    "voice_rate": 180,
+    "voice_id": null
+  },
+  "audio": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "chunk": 1024,
+    "format": "int16",
+    "threshold": 300,
+    "silence_limit": 1.5,
+    "timeout": 30
+  },
+  "model": {
+    "whisper_size": "medium",
+    "whisper_device": "cpu",
+    "whisper_compute_type": "int8"
+  },
+  "paths": {
+    "desktop": "~/Desktop",
+    "downloads": "~/Downloads",
+    "documents": "~/Documents"
+  }
+}

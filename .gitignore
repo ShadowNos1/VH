@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+*.egg-info/
+
+# Данные
+data/temp/*.wav
+data/cache/*.json
+data/logs/*.log
+!.gitkeep
+
+# Конфиги с секретами
+.env
+config/local_*.json
+
+# Модели (если скачиваются локально)
+data/models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
