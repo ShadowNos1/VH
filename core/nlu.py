@@ -22,14 +22,17 @@ class LLMInterface:
             cfg = self.config["openai_compatible"]
             api_key = os.getenv(cfg["api_key_env"]) or os.getenv("OPENAI_API_KEY")
             
+            if not api_key:
+                print("⚠️ OPENAI_API_KEY не найден, переключаюсь на Ollama")
+                self.backend = "ollama"
+                return
+            
             self.client = OpenAI(
                 api_key=api_key,
                 base_url=cfg["base_url"],
                 timeout=cfg["timeout"]
             )
             self.model = cfg["model"]
-        else:
-            self.client = None
     
     def chat(self, user_message: str, system_prompt: Optional[str] = None) -> str:
         """Отправить сообщение к LLM"""

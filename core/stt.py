@@ -13,7 +13,8 @@ class WhisperSTT:
         self.model = WhisperModel(
             self.model_size,
             device=self.device,
-            compute_type=self.compute_type
+            compute_type=self.compute_type,
+            cpu_threads=4
         )
         print("Whisper готов")
     
@@ -25,8 +26,12 @@ class WhisperSTT:
         segments, info = self.model.transcribe(
             audio_path,
             language=self.language,
-            beam_size=5,
-            vad_filter=True
+            beam_size=1,
+            best_of=1,
+            patience=1,
+            condition_on_previous_text=False,
+            vad_filter=True,
+            vad_parameters=dict(min_silence_duration_ms=500)
         )
         
         text = " ".join([seg.text for seg in segments]).strip()

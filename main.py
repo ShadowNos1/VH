@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Голосовой ассистент для Windows 11
-Использует GPT-OSS 120B Cloud + Whisper локально
+Голосовой ассистент Макс для Windows 11
 """
 
 import sys
 import os
+import random
 from pathlib import Path
 
-# Добавляем корень проекта в PATH
 project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
 
@@ -31,18 +30,15 @@ class VoiceAssistant:
         self.logger = Logger()
         self.logger.info("Инициализация ассистента...")
         
-        # Загрузка конфига
         with open("config/config.json", "r", encoding="utf-8") as f:
             self.config = json.load(f)
         
-        # Инициализация компонентов
         self.audio = AudioRecorder(self.config["audio"])
         self.stt = WhisperSTT(self.config["model"])
         self.tts = TTSEngine(self.config["assistant"])
         self.llm = LLMInterface()
-        self.wake = WakeWordDetector(self.config["assistant"]["wake_word"])
+        self.wake = WakeWordDetector(self.config["assistant"])
         
-        # Модули
         self.apps = AppLauncher()
         self.files = FileManager()
         self.system = SystemControl()
@@ -59,7 +55,28 @@ class VoiceAssistant:
         """Обработать команду, возвращает True если обработано"""
         text_lower = text.lower().strip()
         
-        # Системные команды (время, дата)
+        # Приветствия
+        if any(x in text_lower for x in ["привет", "здравствуй", "хай", "ку"]):
+            self.speak(self.wake.get_random_greeting())
+            return True
+        
+        # Как дела
+        if any(x in text_lower for x in ["как дела", "как ты", "как поживаешь"]):
+            responses = [
+                "Отлично, готов помогать!",
+                "Всё супер, жду команд",
+                "Лучше всех, что нужно?",
+                "Работаю на полную!"
+            ]
+            self.speak(random.choice(responses))
+            return True
+        
+        # Кто ты
+        if any(x in text_lower for x in ["кто ты", "как тебя зовут", "твое имя"]):
+            self.speak("Я Макс, твой голосовой ассистент. Можешь звать меня Макс, Максик или Максончик!")
+            return True
+        
+        # Системные команды
         if self.system.handle(text_lower, self.speak):
             return True
         
@@ -93,27 +110,32 @@ class VoiceAssistant:
         return False
     
     def _extract_target(self, text: str, remove_words: list) -> str:
-        """Извлечь цель команды, убрав служебные слова"""
+        """Извлечь цель команды"""
         for word in remove_words:
             text = text.replace(word, "")
-        # Очищаем от лишних пробелов
         return " ".join(text.split()).strip()
     
     def chat_with_llm(self, text: str):
         """Общение через LLM"""
-        system_prompt = """Ты голосовой ассистент Windows. Отвечай кратко (1-2 предложения).
-        Если просят открыть программу/файл/сайт — скажи что открываешь."""
+        system_prompt = f"""Ты голосовой ассистент по имени {self.config['assistant']['name']}. 
+        Отвечай кратко (1-2 предложения). Если просят открыть программу/файл/сайт — скажи что открываешь."""
         
         response = self.llm.chat(text, system_prompt)
         self.speak(response)
     
     def run(self):
         """Главный цикл"""
-        self.speak("Ассистент запущен. Скажите 'ассистент' для активации")
+        greetings = [
+            "Макс на связи",
+            "Привет, я Макс",
+            "Макс готов к работе",
+            "Я тут, что нужно?",
+            "Слушаю тебя, босс"
+        ]
+        self.speak(random.choice(greetings))
         
         try:
             while True:
-                # Слушаем
                 audio_file = self.audio.record()
                 text = self.stt.transcribe(audio_file)
                 
@@ -122,26 +144,31 @@ class VoiceAssistant:
                 
                 print(f"🎯 Распознано: '{text}'")
                 
-                # Проверяем wake word
                 if not self.wake.detect(text):
                     continue
                 
-                # Убираем wake word
                 command = self.wake.clean(text)
-                if not command:
-                    self.speak("Слушаю")
+                
+                if not command or len(command) < 2:
+                    self.speak(self.wake.get_random_greeting())
+                    
                     audio_file = self.audio.record(timeout=10)
                     command = self.stt.transcribe(audio_file)
                     print(f"🎯 Команда: '{command}'")
                 
                 if command:
-                    # Пробуем выполнить системную команду
                     if not self.process_command(command):
-                        # Или через LLM
                         self.chat_with_llm(command)
                         
         except KeyboardInterrupt:
-            self.speak("До свидания")
+            farewells = [
+                "Пока-пока",
+                "До встречи",
+                "Если что, я тут",
+                "Выключаюсь",
+                "Был рад помочь"
+            ]
+            self.speak(random.choice(farewells))
             self.logger.info("Выключение по запросу пользователя")
 
 

@@ -22,3 +22,72 @@
 2026-02-23 23:46:07,323 - comtypes.client._generate - INFO - Could not import comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0: No module named 'comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0'
 2026-02-23 23:46:07,324 - comtypes.client._generate - INFO - # Generating comtypes.gen._00020430_0000_0000_C000_000000000046_0_2_0
 2026-02-23 23:46:07,331 - comtypes.client._generate - INFO - # Generating comtypes.gen.stdole
+2026-02-23 23:50:19,405 - VoiceAssistant - INFO - Инициализация ассистента...
+2026-02-23 23:50:20,078 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-medium/revision/main "HTTP/1.1 200 OK"
+2026-02-23 23:50:24,148 - comtypes.client._code_cache - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Python314\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-02-23 23:50:24,149 - comtypes.client._code_cache - INFO - Using writeable comtypes cache directory: 'C:\Python314\Lib\site-packages\comtypes\gen'
+2026-02-23 23:54:18,180 - VoiceAssistant - INFO - Инициализация ассистента...
+2026-02-23 23:54:18,946 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-medium/revision/main "HTTP/1.1 200 OK"
+2026-02-23 23:54:29,999 - comtypes.client._code_cache - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Python314\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-02-23 23:54:30,000 - comtypes.client._code_cache - INFO - Using writeable comtypes cache directory: 'C:\Python314\Lib\site-packages\comtypes\gen'
+2026-02-23 23:54:30,180 - VoiceAssistant - INFO - Ассистент готов
+2026-02-23 23:55:06,825 - faster_whisper - INFO - Processing audio with duration 00:29.900
+2026-02-23 23:55:07,146 - faster_whisper - INFO - VAD filter removed 00:24.300 of audio
+2026-02-23 23:55:15,869 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-23 23:55:47,991 - faster_whisper - INFO - Processing audio with duration 00:29.900
+2026-02-23 23:55:48,063 - faster_whisper - INFO - VAD filter removed 00:26.732 of audio
+2026-02-23 23:56:26,838 - faster_whisper - INFO - Processing audio with duration 00:29.900
+2026-02-23 23:56:26,910 - faster_whisper - INFO - VAD filter removed 00:27.980 of audio
+2026-02-23 23:56:34,794 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:03:47,316 - VoiceAssistant - INFO - Инициализация ассистента...
+2026-02-24 00:03:48,002 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/revision/main "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,187 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 00:03:48,264 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/config.json "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,303 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/model.bin "HTTP/1.1 302 Found"
+2026-02-24 00:03:48,310 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 00:03:48,334 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-tiny/resolve/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt "HTTP/1.1 307 Temporary Redirect"
+2026-02-24 00:03:48,346 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/config.json "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,384 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,409 - httpx - INFO - HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,464 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/tokenizer.json "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,502 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-tiny/d90ca5fe260221311c53c58e660288d3deb8d356/vocabulary.txt "HTTP/1.1 200 OK"
+2026-02-24 00:03:48,508 - httpx - INFO - HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-tiny/xet-read-token/d90ca5fe260221311c53c58e660288d3deb8d356 "HTTP/1.1 200 OK"
+2026-02-24 00:03:57,396 - comtypes.client._code_cache - INFO - Imported existing <module 'comtypes.gen' from 'C:\\Python314\\Lib\\site-packages\\comtypes\\gen\\__init__.py'>
+2026-02-24 00:03:57,396 - comtypes.client._code_cache - INFO - Using writeable comtypes cache directory: 'C:\Python314\Lib\site-packages\comtypes\gen'
+2026-02-24 00:03:57,496 - VoiceAssistant - INFO - Ассистент готов
+2026-02-24 00:04:11,793 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:04:11,891 - faster_whisper - INFO - VAD filter removed 00:06.928 of audio
+2026-02-24 00:04:13,797 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:04:25,094 - faster_whisper - INFO - Processing audio with duration 00:10.000
+2026-02-24 00:04:25,111 - faster_whisper - INFO - VAD filter removed 00:07.760 of audio
+2026-02-24 00:04:36,498 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:04:36,516 - faster_whisper - INFO - VAD filter removed 00:05.648 of audio
+2026-02-24 00:04:48,327 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:04:48,344 - faster_whisper - INFO - VAD filter removed 00:00.304 of audio
+2026-02-24 00:04:51,482 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:05:02,710 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:05:02,731 - faster_whisper - INFO - VAD filter removed 00:05.020 of audio
+2026-02-24 00:05:14,820 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:05:14,837 - faster_whisper - INFO - VAD filter removed 00:09.072 of audio
+2026-02-24 00:05:15,991 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:05:27,202 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:05:27,219 - faster_whisper - INFO - VAD filter removed 00:07.372 of audio
+2026-02-24 00:05:29,213 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:05:40,425 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:05:40,442 - faster_whisper - INFO - VAD filter removed 00:07.372 of audio
+2026-02-24 00:05:41,898 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:05:53,121 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:05:53,139 - faster_whisper - INFO - VAD filter removed 00:05.644 of audio
+2026-02-24 00:05:54,836 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:06:06,052 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:06:06,069 - faster_whisper - INFO - VAD filter removed 00:06.316 of audio
+2026-02-24 00:06:17,562 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:06:17,579 - faster_whisper - INFO - VAD filter removed 00:07.180 of audio
+2026-02-24 00:06:29,050 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:06:29,067 - faster_whisper - INFO - VAD filter removed 00:08.912 of audio
+2026-02-24 00:06:40,563 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:06:40,581 - faster_whisper - INFO - VAD filter removed 00:07.596 of audio
+2026-02-24 00:06:42,535 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"
+2026-02-24 00:06:53,726 - faster_whisper - INFO - Processing audio with duration 00:09.900
+2026-02-24 00:06:53,743 - faster_whisper - INFO - VAD filter removed 00:08.396 of audio
+2026-02-24 00:06:55,422 - httpx - INFO - HTTP Request: POST http://127.0.0.1:11434/api/chat "HTTP/1.1 200 OK"

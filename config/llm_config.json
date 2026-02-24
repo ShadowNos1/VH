@@ -1,24 +1,9 @@
 {
-  "primary_backend": "openai_compatible",
+  "primary_backend": "ollama",
   "fallback_backend": "ollama",
-  "openai_compatible": {
-    "model": "gpt-oss:120b-cloud",
-    "base_url": "https://api.openai.com/v1",
-    "api_key_env": "OPENAI_API_KEY",
-    "max_tokens": 4096,
-    "temperature": 0.7,
-    "timeout": 30,
-    "streaming": false,
-    "retry_attempts": 3
-  },
   "ollama": {
-    "model": "qwen2.5-coder:latest",
+    "model": "gpt-oss:120b-cloud",
     "host": "http://localhost:11434",
-    "timeout": 60
-  },
-  "context_management": {
-    "max_history_messages": 10,
-    "summarize_threshold": 20,
-    "keep_system_prompt": true
+    "timeout": 120
   }
 }
